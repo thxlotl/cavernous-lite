@@ -7,7 +7,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.*;
 
 public class BuriedJunglePlacedFeatures {
@@ -18,7 +18,7 @@ public class BuriedJunglePlacedFeatures {
     public static final ResourceKey<PlacedFeature> PATCH = ModPlacedFeatures.registerKey("jungle_vegetation_patch");
     public static final ResourceKey<PlacedFeature> COARSE_DIRT_PATCH = ModPlacedFeatures.registerKey("coarse_dirt_patch");
 
-    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures) {
+    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<Feature> configuredFeatures) {
 
         ModPlacedFeatures.register(context, MUD_POOL, configuredFeatures.getOrThrow(BuriedJungleConfiguredFeatures.MUD_POOL), PFeatureUtil.cavePlacementModifers(100));
         ModPlacedFeatures.register(context, TREE, configuredFeatures.getOrThrow(BuriedJungleConfiguredFeatures.TREE), PFeatureUtil.caveTreePlacementModifiers(25, Blocks.MANGROVE_PROPAGULE));

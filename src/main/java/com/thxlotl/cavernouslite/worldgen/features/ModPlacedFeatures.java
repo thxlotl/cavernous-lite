@@ -10,6 +10,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 
@@ -19,7 +20,7 @@ public class ModPlacedFeatures {
 
     // Register Features
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-        var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+        var configuredFeatures = context.lookup(Registries.FEATURE);
 
         FungalCavesPlacedFeatures.bootstrap(context, configuredFeatures);
         VolcanicCavesPlacedFeatures.bootstrap(context, configuredFeatures);
@@ -35,7 +36,8 @@ public class ModPlacedFeatures {
         return  ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(CavernousLite.MODID, name));
     }
     public static void register (BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key,
-                                 Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {
+                                 Holder<Feature> configuration, List<PlacementModifier> modifiers)
+    {
         context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
     }
     public static ResourceKey<PlacedFeature> oreKey(String prefix, OrePlacedFeatureTypes oreType)

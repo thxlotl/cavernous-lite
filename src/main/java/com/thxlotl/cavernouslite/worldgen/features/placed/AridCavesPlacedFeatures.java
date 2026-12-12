@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.heightproviders.BiasedToBottomHeight;
 import net.minecraft.world.level.levelgen.placement.*;
 
@@ -27,7 +28,7 @@ public class AridCavesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> GIANT_DEAD_BUSH = ModPlacedFeatures.registerKey("giant_dead_bush");
     public static final ResourceKey<PlacedFeature> GOLD_EXTRA = ModPlacedFeatures.registerKey("gold_extra");
 
-    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures) {
+    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<Feature> configuredFeatures) {
 
         ModPlacedFeatures.register(context,
                 PATCH,

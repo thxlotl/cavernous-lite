@@ -14,8 +14,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 
 public class ModConfiguredFeatures {
 
-    public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+    public static void bootstrap(BootstrapContext<Feature> context) {
+        HolderGetter<Feature> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
 
         FungalCavesConfiguredFeatures.bootstrap(context, holdergetter);
         VolcanicCavesConfiguredFeatures.bootstrap(context);
@@ -27,8 +27,8 @@ public class ModConfiguredFeatures {
     }
 
 
-    public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(CavernousLite.MODID, name));
+    public static ResourceKey<Feature> registerKey(String name) {
+        return ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(CavernousLite.MODID, name));
     }
     private static <FC extends FeatureConfiguration, F extends Feature<FC>> void register
             (BootstrapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC configuration) {

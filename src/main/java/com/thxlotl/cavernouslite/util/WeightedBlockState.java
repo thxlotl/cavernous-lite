@@ -14,4 +14,13 @@ public class WeightedBlockState {
         this.state = state;
         this.weight = 1;
     }
+
+    // Easy creation
+    public static WeightedBlockState of(BlockState state, int weight) {
+        return new WeightedBlockState(state, weight);
+    }
+    // Creation with default weight (1)
+    public static WeightedBlockState of(BlockState state) {
+        return new WeightedBlockState(state, 1);
+    }
 }

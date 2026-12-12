@@ -5,6 +5,7 @@ import com.thxlotl.cavernouslite.worldgen.ModNoiseSettings;
 import com.thxlotl.cavernouslite.worldgen.biome.BiomeSurfaceRules;
 import com.thxlotl.cavernouslite.worldgen.biome.ModBiomes;
 import com.thxlotl.cavernouslite.worldgen.ModNoises;
+import com.thxlotl.cavernouslite.worldgen.features.ModBlockStateProviders;
 import com.thxlotl.cavernouslite.worldgen.features.ModConfiguredFeatures;
 import com.thxlotl.cavernouslite.worldgen.features.ModPlacedFeatures;
 import net.minecraft.core.HolderLookup;
@@ -19,10 +20,11 @@ import java.util.concurrent.CompletableFuture;
 public class ModDatapackProvider extends DatapackBuiltinEntriesProvider {
 
     public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-            .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
+            .add(Registries.FEATURE, ModConfiguredFeatures::bootstrap)
             .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
             //.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
             .add(Registries.BIOME, ModBiomes::bootstrap)
+            .add(Registries.BLOCK_STATE_PROVIDER, ModBlockStateProviders::bootstrap)
             .add(Registries.NOISE, ModNoises::bootstrap)
             ;
 
