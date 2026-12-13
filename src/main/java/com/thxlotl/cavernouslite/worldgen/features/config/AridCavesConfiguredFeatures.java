@@ -34,7 +34,7 @@ import java.util.List;
 public class AridCavesConfiguredFeatures {
 
     // Feature Declarations
-    public static final ResourceKey<Feature> PATCH = ModConfiguredFeatures.registerKey("arid_vegetation_patch");
+    public static final ResourceKey<Feature> VEGETATION = ModConfiguredFeatures.registerKey("arid_vegetation_patch");
     public static final ResourceKey<Feature> HOODOO_1 = ModConfiguredFeatures.registerKey("hoodoo_1");
     public static final ResourceKey<Feature> HOODOO_2 = ModConfiguredFeatures.registerKey("hoodoo_2");
     public static final ResourceKey<Feature> GIANT_DEAD_BUSH = ModConfiguredFeatures.registerKey("giant_dead_bush");
@@ -60,11 +60,11 @@ public class AridCavesConfiguredFeatures {
                 )
         );
 
-        // ARID PATCH
-        // Simple vegetation patch with dry grasses & dead bush
+        // ARID VEGETATION
+        // Simple vegetation with dry grasses & dead bush
         context.register(
-                PATCH,
-                new SimpleBlockFeature(blockStateProviders.getOrThrow(ModBlockStateProviders.ARID_PATCH))
+                VEGETATION,
+                new SimpleBlockFeature(blockStateProviders.getOrThrow(ModBlockStateProviders.ARID_VEGETATION))
         );
 
         // HOODOO 1

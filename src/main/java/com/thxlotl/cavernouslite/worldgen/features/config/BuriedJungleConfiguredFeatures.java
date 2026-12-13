@@ -40,7 +40,7 @@ public class BuriedJungleConfiguredFeatures {
     public static final ResourceKey<Feature> SMALL_DRIPLEAF = ModConfiguredFeatures.registerKey("small_dripleaf");
     public static final ResourceKey<Feature> TREE = ModConfiguredFeatures.registerKey("jungle_tree");
     public static final ResourceKey<Feature> RED_TREE = ModConfiguredFeatures.registerKey("jungle_tree_red");
-    public static final ResourceKey<Feature> PATCH = ModConfiguredFeatures.registerKey("jungle_vegetation");
+    public static final ResourceKey<Feature> VEGETATION = ModConfiguredFeatures.registerKey("jungle_vegetation");
     public static final ResourceKey<Feature> COARSE_DIRT_PATCH = ModConfiguredFeatures.registerKey("coarse_dirt_patch");
 
     public static void bootstrap(BootstrapContext<Feature> context) {
@@ -180,11 +180,11 @@ public class BuriedJungleConfiguredFeatures {
                         .build()
         );
 
-        // JUNGLE PATCH
-        // Simple vegetation patch with ferns & bushes
+        // JUNGLE VEGETATION
+        // Simple vegetation with ferns & bushes
         context.register(
-                PATCH,
-                new SimpleBlockFeature(blockStateProviders.getOrThrow(ModBlockStateProviders.JUNGLE_PATCH))
+                VEGETATION,
+                new SimpleBlockFeature(blockStateProviders.getOrThrow(ModBlockStateProviders.JUNGLE_VEGETATION))
         );
 
         // COARSE DIRT PATCH

@@ -23,7 +23,7 @@ public class BuriedJunglePlacedFeatures {
         ModPlacedFeatures.register(context, MUD_POOL, configuredFeatures.getOrThrow(BuriedJungleConfiguredFeatures.MUD_POOL), PFeatureUtil.cavePlacementModifers(100));
         ModPlacedFeatures.register(context, TREE, configuredFeatures.getOrThrow(BuriedJungleConfiguredFeatures.TREE), PFeatureUtil.caveTreePlacementModifiers(25, Blocks.MANGROVE_PROPAGULE));
         ModPlacedFeatures.register(context, RED_TREE, configuredFeatures.getOrThrow(BuriedJungleConfiguredFeatures.RED_TREE), PFeatureUtil.caveTreePlacementModifiers(20, Blocks.MANGROVE_PROPAGULE));
-        ModPlacedFeatures.register(context, PATCH, configuredFeatures.getOrThrow(BuriedJungleConfiguredFeatures.PATCH), PFeatureUtil.cavePatchPlacementModifers(1200, Blocks.SHORT_GRASS));
+        ModPlacedFeatures.register(context, PATCH, configuredFeatures.getOrThrow(BuriedJungleConfiguredFeatures.VEGETATION), PFeatureUtil.cavePatchPlacementModifers(1200, Blocks.SHORT_GRASS));
         ModPlacedFeatures.register(context, COARSE_DIRT_PATCH, configuredFeatures.getOrThrow(BuriedJungleConfiguredFeatures.COARSE_DIRT_PATCH), PFeatureUtil.cavePlacementModifers(40));
 
     }

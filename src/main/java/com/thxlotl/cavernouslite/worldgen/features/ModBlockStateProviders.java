@@ -2,38 +2,27 @@ package com.thxlotl.cavernouslite.worldgen.features;
 
 import com.thxlotl.cavernouslite.CavernousLite;
 import com.thxlotl.cavernouslite.util.WeightedBlockState;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.random.WeightedList;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CaveVines;
-import net.minecraft.world.level.block.CaveVinesBlock;
-import net.minecraft.world.level.block.MangrovePropaguleBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.*;
-import net.minecraft.world.level.levelgen.synth.NormalNoise;
-
-import java.util.List;
 
 public interface ModBlockStateProviders {
 
-    ResourceKey<BlockStateProvider> ARID_PATCH = key("arid_patch");
-    ResourceKey<BlockStateProvider> JUNGLE_PATCH = key("jungle_patch");
+    ResourceKey<BlockStateProvider> ARID_VEGETATION = key("arid_vegetation");
+    ResourceKey<BlockStateProvider> JUNGLE_VEGETATION = key("jungle_vegetation");
+    ResourceKey<BlockStateProvider> FUNGAL_MOSS_VEGETATION = key("fungal_moss_vegetation");
+    ResourceKey<BlockStateProvider> MYCELIUM_VEGETATION = key("mycelium_vegetation");
 
     static void bootstrap(BootstrapContext<BlockStateProvider> context) {
 
-        // Arid Patch
+        // Arid Vegetation
         context.register(
-                ARID_PATCH,
+                ARID_VEGETATION,
                 createWeightedStateProvider(
                         WeightedBlockState.of(Blocks.SHORT_DRY_GRASS.defaultBlockState(), 20),
                         WeightedBlockState.of(Blocks.TALL_DRY_GRASS.defaultBlockState(), 5),
@@ -41,12 +30,34 @@ public interface ModBlockStateProviders {
                 )
         );
 
-        // Jungle Patch
+        // Jungle Vegetation
         context.register(
-                JUNGLE_PATCH,
+                JUNGLE_VEGETATION,
                 createWeightedStateProvider(
                         WeightedBlockState.of(Blocks.BUSH.defaultBlockState(), 10),
                         WeightedBlockState.of(Blocks.FERN.defaultBlockState(), 4)
+                )
+        );
+
+        // Fungal Moss Vegetation
+        context.register(
+                FUNGAL_MOSS_VEGETATION,
+                createWeightedStateProvider(
+                        WeightedBlockState.of(Blocks.FERN.defaultBlockState(), 2),
+                        WeightedBlockState.of(Blocks.MOSS_CARPET.defaultBlockState(), 2),
+                        WeightedBlockState.of(Blocks.SHORT_GRASS.defaultBlockState(), 12),
+                        WeightedBlockState.of(Blocks.RED_MUSHROOM.defaultBlockState(), 2),
+                        WeightedBlockState.of(Blocks.BROWN_MUSHROOM.defaultBlockState(), 2)
+                )
+        );
+
+        // Fungal Mycelium Vegetation
+        context.register(
+                MYCELIUM_VEGETATION,
+                createWeightedStateProvider(
+                        WeightedBlockState.of(Blocks.WARPED_ROOTS.defaultBlockState(), 3),
+                        WeightedBlockState.of(Blocks.CRIMSON_FUNGUS.defaultBlockState(), 3),
+                        WeightedBlockState.of(Blocks.CRIMSON_ROOTS.defaultBlockState(), 20)
                 )
         );
 

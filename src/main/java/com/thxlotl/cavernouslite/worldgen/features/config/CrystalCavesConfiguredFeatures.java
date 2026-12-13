@@ -3,6 +3,7 @@ package com.thxlotl.cavernouslite.worldgen.features.config;
 import com.thxlotl.cavernouslite.tag.ModBlockTags;
 import com.thxlotl.cavernouslite.util.CFeatureUtil;
 import com.thxlotl.cavernouslite.util.WeightedBlockState;
+import com.thxlotl.cavernouslite.worldgen.features.FeatureUtil2;
 import com.thxlotl.cavernouslite.worldgen.features.ModConfiguredFeatures;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -23,6 +24,8 @@ import net.minecraft.world.level.levelgen.GeodeLayerSettings;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.GeodeFeature;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.*;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.RandomSpreadFoliagePlacer;
@@ -36,23 +39,27 @@ import java.util.List;
 
 public class CrystalCavesConfiguredFeatures {
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BUD_UP = ModConfiguredFeatures.registerKey("bud_up");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BUD_DOWN = ModConfiguredFeatures.registerKey("bud_down");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BUD_NORTH = ModConfiguredFeatures.registerKey("bud_north");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BUD_EAST  = ModConfiguredFeatures.registerKey("bud_east");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BUD_SOUTH = ModConfiguredFeatures.registerKey("bud_south");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BUD_WEST  = ModConfiguredFeatures.registerKey("bud_west");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BIG_GEODE  = ModConfiguredFeatures.registerKey("big_geode");
+    // Feature Declarations
+    public static final ResourceKey<Feature> BUD_UP = ModConfiguredFeatures.registerKey("bud_up");
+    public static final ResourceKey<Feature> BUD_DOWN = ModConfiguredFeatures.registerKey("bud_down");
+    public static final ResourceKey<Feature> BUD_NORTH = ModConfiguredFeatures.registerKey("bud_north");
+    public static final ResourceKey<Feature> BUD_EAST  = ModConfiguredFeatures.registerKey("bud_east");
+    public static final ResourceKey<Feature> BUD_SOUTH = ModConfiguredFeatures.registerKey("bud_south");
+    public static final ResourceKey<Feature> BUD_WEST  = ModConfiguredFeatures.registerKey("bud_west");
+    public static final ResourceKey<Feature> BIG_GEODE  = ModConfiguredFeatures.registerKey("big_geode");
 
+    // Block State Declarations
     public static final BlockState smallBud = Blocks.SMALL_AMETHYST_BUD.defaultBlockState();
     public static final BlockState medBud = Blocks.MEDIUM_AMETHYST_BUD.defaultBlockState();
     public static final BlockState largeBud = Blocks.LARGE_AMETHYST_BUD.defaultBlockState();
     public static final BlockState cluster = Blocks.AMETHYST_CLUSTER.defaultBlockState();
 
-    public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+    public static void bootstrap(BootstrapContext<Feature> context) {
 
+        // Registries
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
+        // Register wall crystal features
         registerCrystalFeature(context, BUD_UP, Direction.UP);
         registerCrystalFeature(context, BUD_DOWN, Direction.DOWN);
         registerCrystalFeature(context, BUD_NORTH, Direction.NORTH);
@@ -60,47 +67,61 @@ public class CrystalCavesConfiguredFeatures {
         registerCrystalFeature(context, BUD_SOUTH, Direction.SOUTH);
         registerCrystalFeature(context, BUD_WEST, Direction.WEST);
 
-        FeatureUtils.register(context, BIG_GEODE, Feature.GEODE, new GeodeConfiguration(
-                new GeodeBlockSettings(
-                        SimpleStateProvider.simple(Blocks.AIR),
-                        SimpleStateProvider.simple(Blocks.AMETHYST_BLOCK),
-                        SimpleStateProvider.simple(Blocks.BUDDING_AMETHYST),
-                        SimpleStateProvider.simple(Blocks.CALCITE),
-                        SimpleStateProvider.simple(Blocks.SMOOTH_BASALT),
-                        List.of(
-                                smallBud,
-                                medBud,
-                                largeBud,
-                                cluster
+        // BIG GEODE
+        // A big geode
+        context.register(
+                BIG_GEODE,
+                new GeodeFeature(
+                        new GeodeBlockSettings(
+                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.AIR),
+                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.AMETHYST_BLOCK),
+                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.BUDDING_AMETHYST),
+                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.CALCITE),
+                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.SMOOTH_BASALT),
+                                List.of(
+                                        smallBud,
+                                        medBud,
+                                        largeBud,
+                                        cluster
+                                ),
+                                blocks.getOrThrow(BlockTags.FEATURES_CANNOT_REPLACE),
+                                blocks.getOrThrow(BlockTags.GEODE_INVALID_BLOCKS)
                         ),
-                        blocks.getOrThrow(BlockTags.FEATURES_CANNOT_REPLACE),
-                        blocks.getOrThrow(BlockTags.GEODE_INVALID_BLOCKS)
-                ),
-                new GeodeLayerSettings(2.55, 3.3, 4.8, 6.3),
-                new GeodeCrackSettings(0.95, 3, 2),
-                0.4f,
-                0.09f,
-                true,
-                UniformInt.of(5, 6),
-                UniformInt.of(3, 4),
-                UniformInt.of(1, 2),
-                -16,
-                16,
-                0.05,
-                1
-        ));
+                        new GeodeLayerSettings(2.55, 3.3, 4.8, 6.3),
+                        new GeodeCrackSettings(0.95, 3, 2),
+                        0.4f,
+                        0.09f,
+                        true,
+                        UniformInt.of(5, 6),
+                        UniformInt.of(3, 4),
+                        UniformInt.of(1, 2),
+                        -16,
+                        16,
+                        0.05,
+                        1
+                )
+        );
 
     }
 
-    private static void registerCrystalFeature(BootstrapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, Direction direction) {
+    // Helper function to register crystal bud wall feature by direction
+    private static void registerCrystalFeature(BootstrapContext<Feature> context, ResourceKey<Feature> key, Direction direction) {
 
+        BlockState smallBudState = smallBud.setValue(BlockStateProperties.FACING, direction);
+        BlockState medBudState = medBud.setValue(BlockStateProperties.FACING, direction);
+        BlockState largeBudState = largeBud.setValue(BlockStateProperties.FACING, direction);
+        BlockState clusterState = cluster.setValue(BlockStateProperties.FACING, direction);
 
-        FeatureUtils.register(context, key, Feature.SIMPLE_BLOCK, CFeatureUtil.createWeightedState(
-                new WeightedBlockState(smallBud.setValue(BlockStateProperties.FACING, direction), 5),
-                new WeightedBlockState(medBud.setValue(BlockStateProperties.FACING, direction), 4),
-                new WeightedBlockState(largeBud.setValue(BlockStateProperties.FACING, direction), 3),
-                new WeightedBlockState(cluster.setValue(BlockStateProperties.FACING, direction), 2)
-        ));
+        context.register(
+                key,
+                new SimpleBlockFeature(FeatureUtil2.weightedBlockStateProvider(
+                        FeatureUtil2.weighted(smallBudState, 5),
+                        FeatureUtil2.weighted(medBudState, 4),
+                        FeatureUtil2.weighted(largeBudState, 3),
+                        FeatureUtil2.weighted(clusterState, 2)
+                ))
+        );
+
     }
 
 }

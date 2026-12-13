@@ -3,16 +3,11 @@ package com.thxlotl.cavernouslite.worldgen.features.placed;
 import com.thxlotl.cavernouslite.util.PFeatureUtil;
 import com.thxlotl.cavernouslite.worldgen.features.ModPlacedFeatures;
 import com.thxlotl.cavernouslite.worldgen.features.config.AridCavesConfiguredFeatures;
-import com.thxlotl.cavernouslite.worldgen.features.config.IcyCavesConfiguredFeatures;
-import com.thxlotl.cavernouslite.worldgen.features.config.VolcanicCavesConfiguredFeatures;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.Vec3i;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.heightproviders.BiasedToBottomHeight;
@@ -32,7 +27,7 @@ public class AridCavesPlacedFeatures {
 
         ModPlacedFeatures.register(context,
                 PATCH,
-                configuredFeatures.getOrThrow(AridCavesConfiguredFeatures.PATCH),
+                configuredFeatures.getOrThrow(AridCavesConfiguredFeatures.VEGETATION),
                 PFeatureUtil.cavePatchPlacementModifers(1000, Blocks.SHORT_DRY_GRASS)
         );
 
