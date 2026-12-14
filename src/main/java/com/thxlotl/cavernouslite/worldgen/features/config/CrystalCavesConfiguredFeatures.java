@@ -1,18 +1,12 @@
 package com.thxlotl.cavernouslite.worldgen.features.config;
 
-import com.thxlotl.cavernouslite.tag.ModBlockTags;
-import com.thxlotl.cavernouslite.util.CFeatureUtil;
-import com.thxlotl.cavernouslite.util.WeightedBlockState;
-import com.thxlotl.cavernouslite.worldgen.features.FeatureUtil2;
+import com.thxlotl.cavernouslite.worldgen.features.CLFeatureUtil;
 import com.thxlotl.cavernouslite.worldgen.features.ModConfiguredFeatures;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.features.FeatureUtils;
-import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -21,19 +15,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.GeodeBlockSettings;
 import net.minecraft.world.level.levelgen.GeodeCrackSettings;
 import net.minecraft.world.level.levelgen.GeodeLayerSettings;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.GeodeFeature;
 import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.*;
-import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
-import net.minecraft.world.level.levelgen.feature.foliageplacers.RandomSpreadFoliagePlacer;
-import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlacer;
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
-import net.minecraft.world.level.levelgen.placement.CaveSurface;
-import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 import java.util.List;
 
@@ -73,11 +59,11 @@ public class CrystalCavesConfiguredFeatures {
                 BIG_GEODE,
                 new GeodeFeature(
                         new GeodeBlockSettings(
-                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.AIR),
-                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.AMETHYST_BLOCK),
-                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.BUDDING_AMETHYST),
-                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.CALCITE),
-                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.SMOOTH_BASALT),
+                                CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.AIR),
+                                CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.AMETHYST_BLOCK),
+                                CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.BUDDING_AMETHYST),
+                                CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.CALCITE),
+                                CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.SMOOTH_BASALT),
                                 List.of(
                                         smallBud,
                                         medBud,
@@ -114,11 +100,11 @@ public class CrystalCavesConfiguredFeatures {
 
         context.register(
                 key,
-                new SimpleBlockFeature(FeatureUtil2.weightedBlockStateProvider(
-                        FeatureUtil2.weighted(smallBudState, 5),
-                        FeatureUtil2.weighted(medBudState, 4),
-                        FeatureUtil2.weighted(largeBudState, 3),
-                        FeatureUtil2.weighted(clusterState, 2)
+                new SimpleBlockFeature(CLFeatureUtil.weightedBlockStateProvider(
+                        CLFeatureUtil.weighted(smallBudState, 5),
+                        CLFeatureUtil.weighted(medBudState, 4),
+                        CLFeatureUtil.weighted(largeBudState, 3),
+                        CLFeatureUtil.weighted(clusterState, 2)
                 ))
         );
 

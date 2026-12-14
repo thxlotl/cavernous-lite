@@ -6,23 +6,21 @@ import com.thxlotl.cavernouslite.worldgen.features.config.*;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
 public class ModConfiguredFeatures {
 
     public static void bootstrap(BootstrapContext<Feature> context) {
-        HolderGetter<Feature> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+        HolderGetter<Feature> holdergetter = context.lookup(Registries.FEATURE);
 
-        FungalCavesConfiguredFeatures.bootstrap(context, holdergetter);
+        FungalCavesConfiguredFeatures.bootstrap(context);
         VolcanicCavesConfiguredFeatures.bootstrap(context);
         CrystalCavesConfiguredFeatures.bootstrap(context);
         AridCavesConfiguredFeatures.bootstrap(context);
         IcyCavesConfiguredFeatures.bootstrap(context);
-        BuriedJungleConfiguredFeatures.bootstrap(context, holdergetter);
+        BuriedJungleConfiguredFeatures.bootstrap(context);
         OreConfiguredFeatures.bootstrap(context);
     }
 
@@ -30,12 +28,8 @@ public class ModConfiguredFeatures {
     public static ResourceKey<Feature> registerKey(String name) {
         return ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(CavernousLite.MODID, name));
     }
-    private static <FC extends FeatureConfiguration, F extends Feature<FC>> void register
-            (BootstrapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC configuration) {
-        context.register(key, new ConfiguredFeature<>(feature, configuration));
-    }
 
-    public static ResourceKey<ConfiguredFeature<?, ?>> oreKey(String prefix, OreFeatureTypes oreType)
+    public static ResourceKey<Feature> oreKey(String prefix, OreFeatureTypes oreType)
     {
         String suffix = oreType.toString().toLowerCase();
         return registerKey(prefix + "_ore_" + suffix);

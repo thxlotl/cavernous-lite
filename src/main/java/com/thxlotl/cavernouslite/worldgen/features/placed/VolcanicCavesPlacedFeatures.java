@@ -2,16 +2,14 @@ package com.thxlotl.cavernouslite.worldgen.features.placed;
 
 import com.thxlotl.cavernouslite.util.PFeatureUtil;
 import com.thxlotl.cavernouslite.worldgen.features.ModPlacedFeatures;
-import com.thxlotl.cavernouslite.worldgen.features.config.FungalCavesConfiguredFeatures;
 import com.thxlotl.cavernouslite.worldgen.features.config.VolcanicCavesConfiguredFeatures;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.heightproviders.BiasedToBottomHeight;
-import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.placement.*;
 
 import java.util.List;
@@ -22,7 +20,7 @@ public class VolcanicCavesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> DIAMOND_EXTRA = ModPlacedFeatures.registerKey("diamond_extra");
     public static final ResourceKey<PlacedFeature> SCORCHED_TREE = ModPlacedFeatures.registerKey("scorched_tree");
 
-    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures) {
+    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<Feature> configuredFeatures) {
 
         ModPlacedFeatures.register(context,
                 LAVA_POOL,

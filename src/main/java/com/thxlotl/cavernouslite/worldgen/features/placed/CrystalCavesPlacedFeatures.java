@@ -1,10 +1,8 @@
 package com.thxlotl.cavernouslite.worldgen.features.placed;
 
 import com.thxlotl.cavernouslite.tag.ModBlockTags;
-import com.thxlotl.cavernouslite.util.PFeatureUtil;
 import com.thxlotl.cavernouslite.worldgen.features.ModPlacedFeatures;
 import com.thxlotl.cavernouslite.worldgen.features.config.CrystalCavesConfiguredFeatures;
-import com.thxlotl.cavernouslite.worldgen.features.config.VolcanicCavesConfiguredFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
@@ -16,8 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.heightproviders.BiasedToBottomHeight;
+import net.minecraft.world.level.levelgen.blockpredicates.WouldSurvivePredicate;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.*;
 
 import java.util.List;
@@ -36,7 +34,7 @@ public class CrystalCavesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> BIG_GEODE  = ModPlacedFeatures.registerKey("big_geode");
 
 
-    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures) {
+    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<Feature> configuredFeatures) {
 
         ModPlacedFeatures.register(context, BUD_UP, configuredFeatures.getOrThrow(CrystalCavesConfiguredFeatures.BUD_UP), cavePlacementModifers(2000, Direction.DOWN));
         ModPlacedFeatures.register(context, BUD_DOWN, configuredFeatures.getOrThrow(CrystalCavesConfiguredFeatures.BUD_DOWN), cavePlacementModifers(2000, Direction.UP));
@@ -60,9 +58,9 @@ public class CrystalCavesPlacedFeatures {
         Vec3i amethystPos = new Vec3i(pos.getX(), pos.getY(), pos.getZ());
 
         return BlockPredicate.allOf(
-                BlockPredicate.wouldSurvive(cluster.setValue(BlockStateProperties.FACING, direction.getOpposite()), Vec3i.ZERO),
-                BlockPredicate.matchesBlocks(Vec3i.ZERO, Blocks.AIR),
-                BlockPredicate.matchesTag(amethystPos, ModBlockTags.AMETHYST)
+                BlockPredicate.matchesBlocks(Vec3i.ZERO, List.of(Blocks.AIR)),
+                BlockPredicate.matchesTag(amethystPos, ModBlockTags.AMETHYST),
+                new WouldSurvivePredicate(Vec3i.ZERO, cluster.setValue(BlockStateProperties.FACING, direction.getOpposite()))
         );
 
     }

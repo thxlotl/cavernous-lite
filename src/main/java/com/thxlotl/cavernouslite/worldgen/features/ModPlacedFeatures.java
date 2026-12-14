@@ -2,14 +2,12 @@ package com.thxlotl.cavernouslite.worldgen.features;
 
 import com.thxlotl.cavernouslite.CavernousLite;
 import com.thxlotl.cavernouslite.util.OrePlacedFeatureTypes;
-import com.thxlotl.cavernouslite.worldgen.features.config.IcyCavesConfiguredFeatures;
 import com.thxlotl.cavernouslite.worldgen.features.placed.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;

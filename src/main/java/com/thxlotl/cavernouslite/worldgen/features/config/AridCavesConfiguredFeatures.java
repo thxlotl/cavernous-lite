@@ -1,7 +1,7 @@
 package com.thxlotl.cavernouslite.worldgen.features.config;
 
 import com.thxlotl.cavernouslite.tag.ModBlockTags;
-import com.thxlotl.cavernouslite.worldgen.features.FeatureUtil2;
+import com.thxlotl.cavernouslite.worldgen.features.CLFeatureUtil;
 import com.thxlotl.cavernouslite.worldgen.features.ModBlockStateProviders;
 import com.thxlotl.cavernouslite.worldgen.features.ModConfiguredFeatures;
 import net.minecraft.core.Direction;
@@ -52,8 +52,8 @@ public class AridCavesConfiguredFeatures {
                 GOLD_EXTRA,
                 new OreFeature(
                         List.of(
-                                FeatureUtil2.tagMatchBlockReplacement(ModBlockTags.STONE_ORE_REPLACEABLE_UNDERGROUND, Blocks.GOLD_ORE.defaultBlockState()),
-                                FeatureUtil2.tagMatchBlockReplacement(ModBlockTags.DEEPSLATE_ORE_REPLACEABLE_UNDERGROUND, Blocks.DEEPSLATE_GOLD_ORE.defaultBlockState())
+                                CLFeatureUtil.tagMatchBlockReplacement(ModBlockTags.STONE_ORE_REPLACEABLE_UNDERGROUND, Blocks.GOLD_ORE.defaultBlockState()),
+                                CLFeatureUtil.tagMatchBlockReplacement(ModBlockTags.DEEPSLATE_ORE_REPLACEABLE_UNDERGROUND, Blocks.DEEPSLATE_GOLD_ORE.defaultBlockState())
                         ),
                         9,
                         0f
@@ -72,20 +72,20 @@ public class AridCavesConfiguredFeatures {
         context.register(
                 HOODOO_1,
                 (new TreeFeature.Builder(
-                        FeatureUtil2.simpleBlockStateProvider(Blocks.TERRACOTTA),
+                        CLFeatureUtil.simpleBlockStateProvider(Blocks.TERRACOTTA),
                         new GiantTrunkPlacer(2, 4, 0),
-                        FeatureUtil2.simpleBlockStateProvider(Blocks.RED_SANDSTONE),
+                        CLFeatureUtil.simpleBlockStateProvider(Blocks.RED_SANDSTONE),
                         new FancyFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0), 1),
                         new TwoLayersFeatureSize(0, 0, 0),
-                        FeatureUtil2.simpleBlockStateProviderHolder(Blocks.TERRACOTTA)
+                        CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.TERRACOTTA)
                 ))
-                        .belowTrunkProvider(FeatureUtil2.simpleBlockStateProviderHolder(Blocks.TERRACOTTA))
+                        .belowTrunkProvider(CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.TERRACOTTA))
                         .decorators(List.of(
                                 new AttachedToLeavesDecorator(
                                         1,
                                         0,
                                         0,
-                                        FeatureUtil2.simpleBlockStateProviderHolder(Blocks.TERRACOTTA),
+                                        CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.TERRACOTTA),
                                         1,
                                         List.of(
                                                 Direction.UP
@@ -110,15 +110,15 @@ public class AridCavesConfiguredFeatures {
                                 UniformInt.of(1, 2),
                                 256),
                         new TwoLayersFeatureSize(0, 0, 0),
-                        FeatureUtil2.simpleBlockStateProviderHolder(Blocks.TERRACOTTA)
+                        CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.TERRACOTTA)
                 ))
-                        .belowTrunkProvider(FeatureUtil2.simpleBlockStateProviderHolder(Blocks.TERRACOTTA))
+                        .belowTrunkProvider(CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.TERRACOTTA))
                         .decorators(List.of(
                                 new AttachedToLeavesDecorator(
                                         1,
                                         0,
                                         0,
-                                        FeatureUtil2.simpleBlockStateProviderHolder(Blocks.TERRACOTTA),
+                                        CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.TERRACOTTA),
                                         1,
                                         List.of(
                                                 Direction.UP
@@ -150,7 +150,7 @@ public class AridCavesConfiguredFeatures {
                                 ConstantInt.of(0), ConstantInt.of(0)
                         ),
                         new TwoLayersFeatureSize(0, 0, 0),
-                        FeatureUtil2.simpleBlockStateProviderHolder(Blocks.SAND)
+                        CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.SAND)
                 ))
                         .ignoreVines()
                         .build()

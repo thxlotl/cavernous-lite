@@ -26,12 +26,9 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStatePr
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
-import java.util.List;
-
-public class FeatureUtil2 {
+public class CLFeatureUtil {
 
     // Simple State Provider Holder
     public static Holder<BlockStateProvider> simpleBlockStateProviderHolder(Block block) {

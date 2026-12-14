@@ -1,7 +1,7 @@
 package com.thxlotl.cavernouslite.worldgen.features.config;
 
 import com.thxlotl.cavernouslite.tag.ModBlockTags;
-import com.thxlotl.cavernouslite.worldgen.features.FeatureUtil2;
+import com.thxlotl.cavernouslite.worldgen.features.CLFeatureUtil;
 import com.thxlotl.cavernouslite.worldgen.features.ModBlockStateProviders;
 import com.thxlotl.cavernouslite.worldgen.features.ModConfiguredFeatures;
 import net.minecraft.core.Direction;
@@ -70,7 +70,7 @@ public class FungalCavesConfiguredFeatures {
         // Patch of moss with vegetation on it
         context.register(
                 MOSS_PATCH,
-                FeatureUtil2.simpleVegetationPatch(
+                CLFeatureUtil.simpleVegetationPatch(
                         context,
                         blocks.getOrThrow(ModBlockTags.MOSS_BLOCK),
                         Blocks.MOSS_BLOCK,
@@ -91,7 +91,7 @@ public class FungalCavesConfiguredFeatures {
         // Patch of mycelium with vegetation on it
         context.register(
                 MYCELIUM_PATCH,
-                FeatureUtil2.simpleVegetationPatch(
+                CLFeatureUtil.simpleVegetationPatch(
                         context,
                         blocks.getOrThrow(ModBlockTags.MYCELIUM),
                         Blocks.MYCELIUM,
@@ -113,12 +113,12 @@ public class FungalCavesConfiguredFeatures {
         context.register(
                 GLOWSHROOM,
                 new TreeFeature.Builder(
-                        FeatureUtil2.simpleBlockStateProvider(Blocks.MUSHROOM_STEM),
+                        CLFeatureUtil.simpleBlockStateProvider(Blocks.MUSHROOM_STEM),
                         new StraightTrunkPlacer(4, 1, 4),
-                        FeatureUtil2.simpleBlockStateProvider(Blocks.SHROOMLIGHT),
+                        CLFeatureUtil.simpleBlockStateProvider(Blocks.SHROOMLIGHT),
                         new AcaciaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(0, 0, 0),
-                        FeatureUtil2.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
+                        CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
                 )
                         .ignoreVines()
                         .build()
@@ -182,19 +182,19 @@ public class FungalCavesConfiguredFeatures {
     private static void registerForkingMushroom(BootstrapContext<Feature> context, ResourceKey<Feature> key, Block capBlock) {
 
         TreeFeature feature = new TreeFeature.Builder(
-                FeatureUtil2.simpleBlockStateProvider(Blocks.MUSHROOM_STEM),
+                CLFeatureUtil.simpleBlockStateProvider(Blocks.MUSHROOM_STEM),
                 new ForkingTrunkPlacer(3, 2, 3),
-                FeatureUtil2.simpleBlockStateProvider(capBlock),
+                CLFeatureUtil.simpleBlockStateProvider(capBlock),
                 new AcaciaFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                 new TwoLayersFeatureSize(0, 0, 0),
-                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
+                CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
         )
                 .decorators(List.of(
                         new AttachedToLeavesDecorator(
                                 1,
                                 0,
                                 0,
-                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.MOSS_CARPET),
+                                CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.MOSS_CARPET),
                                 1,
                                 List.of(Direction.UP)
                         ),
@@ -209,7 +209,7 @@ public class FungalCavesConfiguredFeatures {
     private static void registerCherryTrunkMushroom(BootstrapContext<Feature> context, ResourceKey<Feature> key, Block capBlock) {
 
         TreeFeature feature = new TreeFeature.Builder(
-                FeatureUtil2.simpleBlockStateProvider(Blocks.MUSHROOM_STEM),
+                CLFeatureUtil.simpleBlockStateProvider(Blocks.MUSHROOM_STEM),
                 new CherryTrunkPlacer(
                         6, 2, 3,
                         new WeightedListInt(
@@ -222,17 +222,17 @@ public class FungalCavesConfiguredFeatures {
                         UniformInt.of(-6, -5),
                         UniformInt.of(-2, 0)
                 ),
-                FeatureUtil2.simpleBlockStateProvider(capBlock),
+                CLFeatureUtil.simpleBlockStateProvider(capBlock),
                 new AcaciaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
                 new TwoLayersFeatureSize(0, 0, 0),
-                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
+                CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
         )
                 .decorators(List.of(
                         new AttachedToLeavesDecorator(
                                 1,
                                 0,
                                 0,
-                                FeatureUtil2.simpleBlockStateProviderHolder(Blocks.MOSS_CARPET),
+                                CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.MOSS_CARPET),
                                 1,
                                 List.of(Direction.UP)
                         ),

@@ -1,7 +1,7 @@
 package com.thxlotl.cavernouslite.worldgen.features.config;
 
 import com.thxlotl.cavernouslite.tag.ModBlockTags;
-import com.thxlotl.cavernouslite.worldgen.features.FeatureUtil2;
+import com.thxlotl.cavernouslite.worldgen.features.CLFeatureUtil;
 import com.thxlotl.cavernouslite.worldgen.features.ModBlockStateProviders;
 import com.thxlotl.cavernouslite.worldgen.features.ModConfiguredFeatures;
 import net.minecraft.core.Direction;
@@ -96,12 +96,12 @@ public class BuriedJungleConfiguredFeatures {
                 MUD_POOL,
                 new WaterloggedVegetationPatchFeature(
                         blocks.getOrThrow(ModBlockTags.MUD),
-                        FeatureUtil2.simpleBlockStateProviderHolder(Blocks.MUD),
+                        CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.MUD),
                         PlacementUtils.inlinePlaced(
                                 new WeightedRandomSelectorFeature(
                                         WeightedList.of(
-                                                FeatureUtil2.weighted(features.getOrThrow(BIG_DRIPLEAF), 3),
-                                                FeatureUtil2.weighted(features.getOrThrow(SMALL_DRIPLEAF), 7)
+                                                CLFeatureUtil.weighted(features.getOrThrow(BIG_DRIPLEAF), 3),
+                                                CLFeatureUtil.weighted(features.getOrThrow(SMALL_DRIPLEAF), 7)
                                         )
                                 )
                         ),
@@ -140,7 +140,7 @@ public class BuriedJungleConfiguredFeatures {
                                 0.5f
                         ),
                         new TwoLayersFeatureSize(0, 0, 0),
-                        FeatureUtil2.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
+                        CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
                 ))
                         .decorators(List.of(
                                 new LeaveVineDecorator(0.2f),
@@ -174,7 +174,7 @@ public class BuriedJungleConfiguredFeatures {
                                 0.25f
                         ),
                         new TwoLayersFeatureSize(0, 0, 0),
-                        FeatureUtil2.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
+                        CLFeatureUtil.simpleBlockStateProviderHolder(Blocks.MOSS_BLOCK)
                 ))
                         .ignoreVines()
                         .build()
@@ -191,7 +191,7 @@ public class BuriedJungleConfiguredFeatures {
         // Splotches of coarse dirt on the ground
         context.register(
                 COARSE_DIRT_PATCH,
-                FeatureUtil2.groundSplotch(
+                CLFeatureUtil.groundSplotch(
                         blocks.getOrThrow(ModBlockTags.MOSS_BLOCK),
                         Blocks.COARSE_DIRT,
                         2, 3

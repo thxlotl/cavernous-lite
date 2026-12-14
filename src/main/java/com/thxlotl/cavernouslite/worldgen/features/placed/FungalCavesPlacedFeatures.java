@@ -1,7 +1,7 @@
 package com.thxlotl.cavernouslite.worldgen.features.placed;
 
-import com.mojang.datafixers.kinds.Const;
 import com.thxlotl.cavernouslite.util.PFeatureUtil;
+import com.thxlotl.cavernouslite.worldgen.features.CLFeatureUtil;
 import com.thxlotl.cavernouslite.worldgen.features.ModPlacedFeatures;
 import com.thxlotl.cavernouslite.worldgen.features.config.FungalCavesConfiguredFeatures;
 import net.minecraft.core.Direction;
@@ -14,10 +14,8 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
-import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.placement.*;
 
 import java.util.List;
@@ -36,7 +34,7 @@ public class FungalCavesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> FLIP_STEP_2 = ModPlacedFeatures.registerKey("flip_step_2");
     public static final ResourceKey<PlacedFeature> FLIP_STEP_3 = ModPlacedFeatures.registerKey("flip_step_3");
 
-    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures) {
+    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<Feature> configuredFeatures) {
 
         // Vegetation
         ModPlacedFeatures.register(context,
@@ -82,11 +80,11 @@ public class FungalCavesPlacedFeatures {
                                 BlockPredicate.solid(),
                                 BlockPredicate.allOf(
                                         BlockPredicate.matchesBlocks(Blocks.AIR),
-                                        BlockPredicate.not(BlockPredicate.matchesBlocks(new Vec3i(0, 1, 0), Blocks.RED_MUSHROOM_BLOCK, Blocks.BROWN_MUSHROOM_BLOCK))
+                                        BlockPredicate.not(BlockPredicate.matchesBlocks(new Vec3i(0, 1, 0), List.of(Blocks.RED_MUSHROOM_BLOCK, Blocks.BROWN_MUSHROOM_BLOCK)))
                                 ),
                                 24
                         ),
-                        RandomOffsetPlacement.of(ConstantInt.of(0), ConstantInt.of(-1)),
+                        OffsetPlacement.of(ConstantInt.of(0), ConstantInt.of(-1)),
                         BiomeFilter.biome()
                 ));
         ModPlacedFeatures.register(context,
@@ -99,30 +97,30 @@ public class FungalCavesPlacedFeatures {
                         EnvironmentScanPlacement.scanningFor(
                                 Direction.UP,
                                 BlockPredicate.anyOf(
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 2), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 2), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 2), Blocks.CONCRETE.red()),
+                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 2), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 2), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 2), List.of(Blocks.CONCRETE.red())),
 
-                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, 1), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 1), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 1), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 1), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, 1), Blocks.CONCRETE.red()),
+                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, 1), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 1), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 1), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 1), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, 1), List.of(Blocks.CONCRETE.red())),
 
-                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, 0), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 0), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 0), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, 0), Blocks.CONCRETE.red()),
+                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, 0), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 0), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 0), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, 0), List.of(Blocks.CONCRETE.red())),
 
-                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, -1), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, -1), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, -1), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, -1), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, -1), Blocks.CONCRETE.red()),
+                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, -1), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, -1), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, -1), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, -1), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, -1), List.of(Blocks.CONCRETE.red())),
 
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, -2), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, -2), Blocks.CONCRETE.red()),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, -2), Blocks.CONCRETE.red())
+                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, -2), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, -2), List.of(Blocks.CONCRETE.red())),
+                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, -2), List.of(Blocks.CONCRETE.red()))
                                 ),
                                 32
                         ),
@@ -130,14 +128,14 @@ public class FungalCavesPlacedFeatures {
                 ));
         ModPlacedFeatures.register(context,
                 FLIP_STEP_3,
-                Holder.direct(new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(SimpleStateProvider.simple(Blocks.BROWN_MUSHROOM_BLOCK)))),
+                Holder.direct(new SimpleBlockFeature(CLFeatureUtil.simpleBlockStateProvider(Blocks.BROWN_MUSHROOM_BLOCK))),
                 List.of(
                         CountPlacement.of(3000),
                         InSquarePlacement.spread(),
                         HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(0), VerticalAnchor.absolute(256)),
                         EnvironmentScanPlacement.scanningFor(
                                 Direction.UP,
-                                BlockPredicate.matchesBlocks(new Vec3i(0, 0, 0), Blocks.CONCRETE.red()),
+                                BlockPredicate.matchesBlocks(new Vec3i(0, 0, 0), List.of(Blocks.CONCRETE.red())),
                                 32
                         ),
                         BiomeFilter.biome()

@@ -8,7 +8,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.heightproviders.TrapezoidHeight;
 import net.minecraft.world.level.levelgen.heightproviders.UniformHeight;
 import net.minecraft.world.level.levelgen.placement.*;
@@ -38,7 +38,7 @@ public class OrePlacedFeatures {
     public static final ResourceKey<PlacedFeature> UNDERGROUND_ORE_DIAMOND_MEDIUM = ModPlacedFeatures.oreKey(pre, OrePlacedFeatureTypes.DIAMOND_MEDIUM);
     public static final ResourceKey<PlacedFeature> UNDERGROUND_ORE_EMERALD = ModPlacedFeatures.oreKey(pre, OrePlacedFeatureTypes.EMERALD);
 
-    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures) {
+    public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<Feature> configuredFeatures) {
 
         ModPlacedFeatures.register(context, UNDERGROUND_ORE_COAL_LOWER, configuredFeatures.getOrThrow(OreConfiguredFeatures.UNDERGROUND_ORE_COAL),
                 List.of(

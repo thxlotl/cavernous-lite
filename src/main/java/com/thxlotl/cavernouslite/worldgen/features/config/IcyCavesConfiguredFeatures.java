@@ -1,7 +1,7 @@
 package com.thxlotl.cavernouslite.worldgen.features.config;
 
 import com.thxlotl.cavernouslite.tag.ModBlockTags;
-import com.thxlotl.cavernouslite.worldgen.features.FeatureUtil2;
+import com.thxlotl.cavernouslite.worldgen.features.CLFeatureUtil;
 import com.thxlotl.cavernouslite.worldgen.features.ModConfiguredFeatures;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -29,9 +29,9 @@ public class IcyCavesConfiguredFeatures {
                 ICE_PILLAR,
                 new BlockColumnFeature(
                         List.of(
-                                BlockColumnFeature.layer(UniformInt.of(3, 5), FeatureUtil2.simpleBlockStateProvider(Blocks.BLUE_ICE)),
-                                BlockColumnFeature.layer(UniformInt.of(2, 3), FeatureUtil2.simpleBlockStateProvider(Blocks.PACKED_ICE)),
-                                BlockColumnFeature.layer(UniformInt.of(20, 25), FeatureUtil2.simpleBlockStateProvider(Blocks.ICE))
+                                BlockColumnFeature.layer(UniformInt.of(3, 5), CLFeatureUtil.simpleBlockStateProvider(Blocks.BLUE_ICE)),
+                                BlockColumnFeature.layer(UniformInt.of(2, 3), CLFeatureUtil.simpleBlockStateProvider(Blocks.PACKED_ICE)),
+                                BlockColumnFeature.layer(UniformInt.of(20, 25), CLFeatureUtil.simpleBlockStateProvider(Blocks.ICE))
                         ),
                         Direction.DOWN,
                         BlockPredicate.matchesBlocks(new Vec3i(0, 0, 0), List.of(
@@ -48,8 +48,8 @@ public class IcyCavesConfiguredFeatures {
                 DIAMOND_EXTRA,
                 new OreFeature(
                         List.of(
-                                FeatureUtil2.tagMatchBlockReplacement(ModBlockTags.STONE_ORE_REPLACEABLE_UNDERGROUND, Blocks.DIAMOND_ORE.defaultBlockState()),
-                                FeatureUtil2.tagMatchBlockReplacement(ModBlockTags.DEEPSLATE_ORE_REPLACEABLE_UNDERGROUND, Blocks.DEEPSLATE_DIAMOND_ORE.defaultBlockState())
+                                CLFeatureUtil.tagMatchBlockReplacement(ModBlockTags.STONE_ORE_REPLACEABLE_UNDERGROUND, Blocks.DIAMOND_ORE.defaultBlockState()),
+                                CLFeatureUtil.tagMatchBlockReplacement(ModBlockTags.DEEPSLATE_ORE_REPLACEABLE_UNDERGROUND, Blocks.DEEPSLATE_DIAMOND_ORE.defaultBlockState())
                         ),
                         5,
                         1f
