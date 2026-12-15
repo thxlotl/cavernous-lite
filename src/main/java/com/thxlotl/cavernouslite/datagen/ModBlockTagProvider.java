@@ -40,10 +40,11 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 Blocks.BASALT, Blocks.BLACKSTONE, Blocks.MUD
         ).addTag(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
 
-        tag(BlockTags.OVERWORLD_CARVER_REPLACEABLES).add(
-            Blocks.MOSS_BLOCK, Blocks.MYCELIUM, Blocks.PACKED_MUD, Blocks.BLACKSTONE, Blocks.BASALT, Blocks.SMOOTH_BASALT, Blocks.MAGMA_BLOCK, Blocks.AMETHYST_BLOCK, Blocks.CALCITE, Blocks.TERRACOTTA, Blocks.RED_SANDSTONE, Blocks.DYED_TERRACOTTA.orange(),
-                Blocks.PACKED_ICE, Blocks.BLUE_ICE
-        );
+        // Why remove this tag??? Mojang explain.
+//        tag(BlockTags.OVERWORLD_CARVER_REPLACEABLES).add(
+//            Blocks.MOSS_BLOCK, Blocks.MYCELIUM, Blocks.PACKED_MUD, Blocks.BLACKSTONE, Blocks.BASALT, Blocks.SMOOTH_BASALT, Blocks.MAGMA_BLOCK, Blocks.AMETHYST_BLOCK, Blocks.CALCITE, Blocks.TERRACOTTA, Blocks.RED_SANDSTONE, Blocks.DYED_TERRACOTTA.orange(),
+//                Blocks.PACKED_ICE, Blocks.BLUE_ICE
+//        );
 
     }
 
@@ -98,7 +99,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 
         public Appender add(Block... blocks) {
             for (Block block : blocks) {
-                add(BuiltInRegistries.BLOCK.wrapAsHolder(block).getKey());
+                add(BuiltInRegistries.BLOCK.wrapAsHolder(block).key());
             }
             return this;
         }

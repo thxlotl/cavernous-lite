@@ -34,7 +34,7 @@ public class PFeatureUtil {
                         Direction.DOWN,
                         BlockPredicate.allOf(
                                 BlockPredicate.matchesBlocks(Blocks.AIR),
-                                BlockPredicate.wouldSurvive(surviveBlock.defaultBlockState(), Vec3i.ZERO)
+                                BlockPredicate.wouldSurvive(surviveBlock)
                         ),
                         24
                 ),
@@ -70,7 +70,7 @@ public class PFeatureUtil {
                 HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(0), VerticalAnchor.absolute(256)),
                 EnvironmentScanPlacement.scanningFor(
                         Direction.DOWN,
-                        BlockPredicate.wouldSurvive(sapling.defaultBlockState(), Vec3i.ZERO),
+                        BlockPredicate.wouldSurvive(sapling),
                         24
                 ),
                 BiomeFilter.biome()

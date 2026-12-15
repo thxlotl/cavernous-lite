@@ -9,6 +9,8 @@ import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.attribute.AmbientSounds;
 import net.minecraft.world.attribute.BackgroundMusic;
@@ -67,7 +69,7 @@ public class BiomeBuilders {
 
         // Build feature generation
         BiomeGenerationSettings.Builder biomeBuilder =
-                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CARVER));
         // Default features
         globalOverworldGeneration(biomeBuilder);
         addUndergroundOres(biomeBuilder);
@@ -98,9 +100,9 @@ public class BiomeBuilders {
                         .foliageColorOverride(7311404)
                         .build()
                 )
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 335155)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, 10014123) //12377016 old color
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 10014123)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(335155))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(10014123)) //12377016 old color
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(10014123))
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 0f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 85f)
                 .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0f)
@@ -118,7 +120,7 @@ public class BiomeBuilders {
 
         // Build feature generation
         BiomeGenerationSettings.Builder biomeBuilder =
-                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CARVER));
         // Default features
         globalOverworldGeneration(biomeBuilder);
         addUndergroundOres(biomeBuilder);
@@ -141,9 +143,9 @@ public class BiomeBuilders {
                         .foliageColorOverride(7311404)
                         .build()
                 )
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 3552822)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, 8870956) //12377016 old color
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 13464130)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(3552822))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(8870956)) //12377016 old color
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(13464130))
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 0f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 85f)
                 .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0f)
@@ -161,7 +163,7 @@ public class BiomeBuilders {
 
         // Build feature generation
         BiomeGenerationSettings.Builder biomeBuilder =
-                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CARVER));
         // Default features
         globalOverworldGeneration(biomeBuilder);
         addUndergroundOres(biomeBuilder);
@@ -190,9 +192,9 @@ public class BiomeBuilders {
                         .foliageColorOverride(7311404)
                         .build()
                 )
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 329011)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, 9459925)
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 9459925)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(329011))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(9459925))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(9459925))
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 30f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 150f)
                 .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0f)
@@ -207,11 +209,11 @@ public class BiomeBuilders {
         MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
 
         caveSpawns(spawnBuilder);
-        spawnBuilder.addSpawn(MobCategory.MONSTER, 95, new MobSpawnSettings.SpawnerData(EntityTypes.DROWNED, 4, 4));
+        spawnBuilder.addSpawn(EntityTypes.DROWNED, 95, ConstantInt.of(4));
 
         // Build feature generation
         BiomeGenerationSettings.Builder biomeBuilder =
-                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CARVER));
         // Default features
         globalOverworldGeneration(biomeBuilder);
         addUndergroundOres(biomeBuilder);
@@ -235,9 +237,9 @@ public class BiomeBuilders {
                         .foliageColorOverride(7311404)
                         .build()
                 )
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 335155)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, 8103167)
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 12638463)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(335155))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(8103167))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(12638463))
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 30f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 150f)
                 .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0f)
@@ -257,7 +259,7 @@ public class BiomeBuilders {
 
         // Build feature generation
         BiomeGenerationSettings.Builder biomeBuilder =
-                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CARVER));
 
         // Default features
         globalOverworldGeneration(biomeBuilder);
@@ -276,9 +278,9 @@ public class BiomeBuilders {
                         .foliageColorOverride(7311404)
                         .build()
                 )
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 329011)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, 7907327)
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 12638463)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(329011))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(7907327))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(12638463))
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 30f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 150f)
                 .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0f)
@@ -296,7 +298,7 @@ public class BiomeBuilders {
 
         // Build feature generation
         BiomeGenerationSettings.Builder biomeBuilder =
-                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CARVER));
         // Default features
         globalOverworldGeneration(biomeBuilder);
         addUndergroundOres(biomeBuilder);
@@ -321,9 +323,9 @@ public class BiomeBuilders {
                         .foliageColorOverride(7039851)
                         .build()
                 )
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 329011)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, 12478489)
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 14273676)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(329011))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(12478489))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(14273676))
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 30f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 150f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 85f)
@@ -345,7 +347,7 @@ public class BiomeBuilders {
 
         // Build feature generation
         BiomeGenerationSettings.Builder biomeBuilder =
-                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CARVER));
 
         // Default features
         globalOverworldGeneration(biomeBuilder);
@@ -367,9 +369,9 @@ public class BiomeBuilders {
                         .foliageColorOverride(7311404)
                         .build()
                 )
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 40447)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, 7907327)
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 12638463)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(40447))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(7907327))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(12638463))
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 30f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 150f)
                 .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0f)
@@ -388,7 +390,7 @@ public class BiomeBuilders {
 
         // Build feature generation
         BiomeGenerationSettings.Builder biomeBuilder =
-                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CARVER));
 
         // Default features
         globalOverworldGeneration(biomeBuilder);
@@ -413,9 +415,9 @@ public class BiomeBuilders {
                         .foliageColorOverride(7311404)
                         .build()
                 )
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 340786)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, 8103167)
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 12638463)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(340786))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(8103167))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(12638463))
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 0f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 85f)
                 .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0f)

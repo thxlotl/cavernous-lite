@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
-import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 
 import java.util.List;
 
@@ -15,7 +15,7 @@ public class BiolithBiomePlacement {
 
     static Identifier overworldRules = Identifier.fromNamespaceAndPath("minecraft", "rules/overworld");
 
-    public static void createBiomePlacementsAndSurfaceRules() {
+    public static void createBiomePlacementsAndMaterialRules() {
 
         addClimateParameterList(ModBiomes.ARID_CAVES, ClimateParameters.ARID_CAVES);
         addSurfaceRule(ModNoiseSettings.ARID_RULES);
@@ -48,7 +48,7 @@ public class BiolithBiomePlacement {
         }
     }
 
-    private static void addSurfaceRule(SurfaceRules.RuleSource ruleSource) {
-        //SurfaceGeneration.addOverworldSurfaceRules(overworldRules, ruleSource);
+    private static void addSurfaceRule(MaterialRule ruleSource) {
+        //SurfaceGeneration.addOverworldMaterialRules(overworldRules, ruleSource);
     }
 }

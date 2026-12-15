@@ -14,6 +14,8 @@ import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.blockpredicates.AllOfPredicate;
+import net.minecraft.world.level.levelgen.feature.BlockColumnFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
@@ -124,6 +126,13 @@ public class FungalCavesConfiguredFeatures {
                         .build()
         );
 
+        // FLIPPED SHROOM CAP
+        // Cap block of the flipshroom
+        context.register(
+                FLIPPED_SHROOM_CAP,
+                new SimpleBlockFeature(CLFeatureUtil.simpleBlockStateProvider(Blocks.BROWN_MUSHROOM_BLOCK))
+        );
+
 
 //        FeatureUtils.register(context, FLIPPED_SHROOM_CAP, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(SimpleStateProvider.simple(Blocks.BROWN_MUSHROOM_BLOCK)));
 ////        FeatureUtils.register(context, FLIPPED_SHROOM_CAP, Feature.RANDOM_PATCH, new RandomPatchConfiguration(200, 2, 1, PlacementUtils.inlinePlaced(
@@ -173,6 +182,28 @@ public class FungalCavesConfiguredFeatures {
 //                ),
 //                true
 //        ));
+
+        // FLIPPED SHROOM STEM
+        // Stem pillar of flipped shroom
+        context.register(
+                FLIPPED_SHROOM_STEM,
+                new BlockColumnFeature(
+                        List.of(
+                                BlockColumnFeature.layer(UniformInt.of(4, 10), CLFeatureUtil.simpleBlockStateProvider(Blocks.MUSHROOM_STEM)),
+                                BlockColumnFeature.layer(ConstantInt.of(1), CLFeatureUtil.simpleBlockStateProvider(Blocks.CONCRETE.red()))
+                        ),
+                        Direction.DOWN,
+                        new AllOfPredicate(List.of(
+//                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 0), Blocks.AIR),
+//                        BlockPredicate.matchesBlocks(new Vec3i(-1, -2, -1), Blocks.AIR),
+//                        BlockPredicate.matchesBlocks(new Vec3i(-1, -2, 1), Blocks.AIR),
+//                        BlockPredicate.matchesBlocks(new Vec3i(1, -2, 1), Blocks.AIR),
+//                        BlockPredicate.matchesBlocks(new Vec3i(1, -2, -1), Blocks.AIR)
+
+                        )),
+                        true
+                )
+        );
 
     }
 
