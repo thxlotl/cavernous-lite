@@ -33,9 +33,7 @@
           },
           {
             "type": "minecraft:would_survive",
-            "state": {
-              "Name": "minecraft:short_grass"
-            }
+            "state": "minecraft:short_grass"
           }
         ]
       }

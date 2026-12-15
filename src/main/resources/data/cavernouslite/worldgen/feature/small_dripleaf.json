@@ -1,0 +1,71 @@
+{
+  "type": "minecraft:random_boolean_selector",
+  "feature_false": {
+    "feature": {
+      "type": "minecraft:random_boolean_selector",
+      "feature_false": {
+        "feature": {
+          "type": "minecraft:simple_block",
+          "to_place": {
+            "id": "minecraft:small_dripleaf",
+            "properties": {
+              "facing": "west",
+              "half": "lower",
+              "waterlogged": "false"
+            }
+          }
+        },
+        "placement": []
+      },
+      "feature_true": {
+        "feature": {
+          "type": "minecraft:simple_block",
+          "to_place": {
+            "id": "minecraft:small_dripleaf",
+            "properties": {
+              "facing": "east",
+              "half": "lower",
+              "waterlogged": "false"
+            }
+          }
+        },
+        "placement": []
+      }
+    },
+    "placement": []
+  },
+  "feature_true": {
+    "feature": {
+      "type": "minecraft:random_boolean_selector",
+      "feature_false": {
+        "feature": {
+          "type": "minecraft:simple_block",
+          "to_place": {
+            "id": "minecraft:small_dripleaf",
+            "properties": {
+              "facing": "south",
+              "half": "lower",
+              "waterlogged": "false"
+            }
+          }
+        },
+        "placement": []
+      },
+      "feature_true": {
+        "feature": {
+          "type": "minecraft:simple_block",
+          "to_place": {
+            "id": "minecraft:small_dripleaf",
+            "properties": {
+              "facing": "north",
+              "half": "lower",
+              "waterlogged": "false"
+            }
+          }
+        },
+        "placement": []
+      }
+    },
+    "placement": []
+  }
+}

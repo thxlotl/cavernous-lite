@@ -26,9 +26,7 @@
       "max_steps": 24,
       "target_condition": {
         "type": "minecraft:would_survive",
-        "state": {
-          "Name": "minecraft:red_mushroom"
-        }
+        "state": "minecraft:red_mushroom"
       }
     },
     {

@@ -24,6 +24,8 @@ public class CavernousLiteRegion extends Region {
     @Override
     public void addBiomes(Registry<Biome> registry, Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
 
+        TerrablenderBiomePlacement.registerMaterialRules();
+
         this.addBiome(mapper, ClimateParameters.ARID_CAVES, ModBiomes.ARID_CAVES);
         this.addBiome(mapper, ClimateParameters.FUNGAL_CAVES, ModBiomes.FUNGAL_CAVES);
         this.addBiome(mapper, ClimateParameters.VOLCANIC_CAVES, ModBiomes.VOLCANIC_CAVES);

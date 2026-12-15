@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:weighted",
+  "entries": [
+    {
+      "data": "minecraft:bush",
+      "weight": 10
+    },
+    {
+      "data": "minecraft:fern",
+      "weight": 4
+    }
+  ]
+}

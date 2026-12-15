@@ -33,6 +33,7 @@ public class FungalCavesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> FLIP_STEP_1 = ModPlacedFeatures.registerKey("flip_step_1");
     public static final ResourceKey<PlacedFeature> FLIP_STEP_2 = ModPlacedFeatures.registerKey("flip_step_2");
     public static final ResourceKey<PlacedFeature> FLIP_STEP_3 = ModPlacedFeatures.registerKey("flip_step_3");
+    public static final ResourceKey<PlacedFeature> FLIPPED_SHROOM = ModPlacedFeatures.registerKey("flipped_shroom");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<Feature> configuredFeatures) {
 
@@ -69,12 +70,12 @@ public class FungalCavesPlacedFeatures {
                 PFeatureUtil.caveTreePlacementModifiers(7, Blocks.RED_MUSHROOM));
 
         ModPlacedFeatures.register(context,
-                FLIP_STEP_1,
-                configuredFeatures.getOrThrow(FungalCavesConfiguredFeatures.FLIPPED_SHROOM_STEM),
+                FLIPPED_SHROOM,
+                configuredFeatures.getOrThrow(FungalCavesConfiguredFeatures.FLIPPED_SHROOM),
                 List.of(
                         CountPlacement.of(12),
                         InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(0), VerticalAnchor.absolute(256)),
+                        HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(0), VerticalAnchor.absolute(100)),
                         EnvironmentScanPlacement.scanningFor(
                                 Direction.UP,
                                 BlockPredicate.solid(),
@@ -93,53 +94,54 @@ public class FungalCavesPlacedFeatures {
                 List.of(
                         CountPlacement.of(4000),
                         InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(0), VerticalAnchor.absolute(256)),
+                        HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(0), VerticalAnchor.absolute(100)),
                         EnvironmentScanPlacement.scanningFor(
                                 Direction.UP,
                                 BlockPredicate.anyOf(
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 2), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 2), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 2), List.of(Blocks.CONCRETE.red())),
-
-                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, 1), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 1), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 1), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 1), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, 1), List.of(Blocks.CONCRETE.red())),
-
-                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, 0), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 0), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 0), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, 0), List.of(Blocks.CONCRETE.red())),
-
-                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, -1), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, -1), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, -1), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, -1), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, -1), List.of(Blocks.CONCRETE.red())),
-
-                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, -2), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, -2), List.of(Blocks.CONCRETE.red())),
-                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, -2), List.of(Blocks.CONCRETE.red()))
+//                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 2), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 2), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 2), List.of(Blocks.CONCRETE.red())),
+//
+//                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, 1), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 1), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 1), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 1), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, 1), List.of(Blocks.CONCRETE.red())),
+//
+//                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, 0), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, 0), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, 0), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, 0), List.of(Blocks.CONCRETE.red())),
+//
+//                                        BlockPredicate.matchesBlocks(new Vec3i(-2, 0, -1), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, -1), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, -1), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, -1), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(2, 0, -1), List.of(Blocks.CONCRETE.red())),
+//
+//                                        BlockPredicate.matchesBlocks(new Vec3i(-1, 0, -2), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, -2), List.of(Blocks.CONCRETE.red())),
+//                                        BlockPredicate.matchesBlocks(new Vec3i(1, 0, -2), List.of(Blocks.CONCRETE.red()))
+                                        BlockPredicate.matchesBlocks(new Vec3i(0, 0, 0), List.of(Blocks.CONCRETE.red()))
                                 ),
                                 32
                         ),
                         BiomeFilter.biome()
                 ));
-        ModPlacedFeatures.register(context,
-                FLIP_STEP_3,
-                Holder.direct(new SimpleBlockFeature(CLFeatureUtil.simpleBlockStateProvider(Blocks.BROWN_MUSHROOM_BLOCK))),
-                List.of(
-                        CountPlacement.of(3000),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(0), VerticalAnchor.absolute(256)),
-                        EnvironmentScanPlacement.scanningFor(
-                                Direction.UP,
-                                BlockPredicate.matchesBlocks(new Vec3i(0, 0, 0), List.of(Blocks.CONCRETE.red())),
-                                32
-                        ),
-                        BiomeFilter.biome()
-                ));
+//        ModPlacedFeatures.register(context,
+//                FLIP_STEP_3,
+//                Holder.direct(new SimpleBlockFeature(CLFeatureUtil.simpleBlockStateProvider(Blocks.BROWN_MUSHROOM_BLOCK))),
+//                List.of(
+//                        CountPlacement.of(4000),
+//                        InSquarePlacement.spread(),
+//                        HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(0), VerticalAnchor.absolute(256)),
+//                        EnvironmentScanPlacement.scanningFor(
+//                                Direction.UP,
+//                                BlockPredicate.matchesBlocks(new Vec3i(0, 0, 0), List.of(Blocks.CONCRETE.red())),
+//                                32
+//                        ),
+//                        BiomeFilter.biome()
+//                ));
 
     }
 }

@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:block_column",
+  "allowed_placement": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:air",
+      "minecraft:water",
+      "minecraft:ice"
+    ]
+  },
+  "direction": "down",
+  "layers": [
+    {
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 5,
+        "min_inclusive": 3
+      },
+      "provider": {
+        "id": "minecraft:blue_ice"
+      }
+    },
+    {
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 3,
+        "min_inclusive": 2
+      },
+      "provider": {
+        "id": "minecraft:packed_ice"
+      }
+    },
+    {
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 25,
+        "min_inclusive": 20
+      },
+      "provider": {
+        "id": "minecraft:ice"
+      }
+    }
+  ],
+  "prioritize_tip": false
+}

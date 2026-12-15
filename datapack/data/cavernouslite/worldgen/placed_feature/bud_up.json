@@ -28,16 +28,6 @@
         "type": "minecraft:all_of",
         "predicates": [
           {
-            "type": "minecraft:would_survive",
-            "state": {
-              "Name": "minecraft:amethyst_cluster",
-              "Properties": {
-                "facing": "up",
-                "waterlogged": "false"
-              }
-            }
-          },
-          {
             "type": "minecraft:matching_blocks",
             "blocks": "minecraft:air"
           },
@@ -49,6 +39,10 @@
               0
             ],
             "tag": "cavernouslite:amethyst"
+          },
+          {
+            "type": "minecraft:would_survive",
+            "state": "minecraft:amethyst_cluster"
           }
         ]
       }

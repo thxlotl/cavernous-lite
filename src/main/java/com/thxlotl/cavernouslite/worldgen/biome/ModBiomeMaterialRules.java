@@ -26,6 +26,7 @@ public class ModBiomeMaterialRules {
     public static final ResourceKey<MaterialRule> ARID_RULE = registerKey("arid_rule");
     public static final ResourceKey<MaterialRule> ICY_RULE = registerKey("icy_rule");
     public static final ResourceKey<MaterialRule> JUNGLE_RULE = registerKey("jungle_rule");
+    public static final ResourceKey<MaterialRule> CAVERNOUS_OVERWORLD_RULE = registerKey("cavernous_overworld_rule");
 
     // Register Material Rules
     public static void bootstrap(BootstrapContext<MaterialRule> context) {
@@ -39,6 +40,7 @@ public class ModBiomeMaterialRules {
         context.register(ARID_RULE, aridRules(biomeHolderGetter));
         context.register(ICY_RULE, icyRules(biomeHolderGetter));
         context.register(JUNGLE_RULE, jungleRules(biomeHolderGetter));
+        context.register(CAVERNOUS_OVERWORLD_RULE, cavernousOverworld(biomeHolderGetter));
     }
 
     // Register resource Key
@@ -56,6 +58,19 @@ public class ModBiomeMaterialRules {
     private static final BlockState dirt = getBlockState(Blocks.DIRT);
     private static final BlockState packedMud = getBlockState(Blocks.PACKED_MUD);
 
+
+    private static MaterialRule cavernousOverworld(HolderGetter<Biome> biomes) {
+
+        return MaterialRules.sequence(
+                fungalRules(biomes),
+                crystalRules(biomes),
+                aridRules(biomes),
+                jungleRules(biomes),
+                marbledRules(biomes),
+                volcanicRules(biomes),
+                icyRules(biomes)
+        );
+    }
 
     public static MaterialRule fungalRules(HolderGetter<Biome> biomes)
     {

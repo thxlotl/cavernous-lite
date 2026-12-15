@@ -2,6 +2,8 @@ package com.thxlotl.cavernouslite;
 
 import com.thxlotl.cavernouslite.worldgen.biome.terrablender.ModRegions;
 import com.thxlotl.cavernouslite.worldgen.biome.terrablender.TerrablenderBiomePlacement;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biome;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
