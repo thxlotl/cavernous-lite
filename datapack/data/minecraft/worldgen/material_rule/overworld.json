@@ -12,6 +12,10 @@
       },
       "then_run": "minecraft:overworld/surface"
     },
-    "minecraft:overworld/underground"
+    "minecraft:overworld/underground",
+    {
+      "type": "minecraft:block",
+      "result_state": "minecraft:stone"
+    }
   ]
 }

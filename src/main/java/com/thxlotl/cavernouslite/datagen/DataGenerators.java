@@ -41,7 +41,7 @@ public class DataGenerators {
     @SubscribeEvent
     public static void gatherClientData(GatherDataEvent.Client event)
     {
-        event.createProvider(ModBlockTagProvider::new);
+        event.addProvider(ModBlockTagProvider::new);
     }
 //
 //    @SubscribeEvent

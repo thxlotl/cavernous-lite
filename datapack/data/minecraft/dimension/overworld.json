@@ -22081,7 +22081,7 @@
             ],
             "offset": 0
           },
-          "biome": "cavernouslite:icy_caves"
+          "biome": "minecraft:ice_caves"
         },
         {
           "parameters": {
@@ -22201,7 +22201,7 @@
             ],
             "offset": 0
           },
-          "biome": "cavernouslite:icy_caves"
+          "biome": "minecraft:ice_caves"
         },
         {
           "parameters": {
@@ -22321,7 +22321,7 @@
             ],
             "offset": 0
           },
-          "biome": "cavernouslite:icy_caves"
+          "biome": "minecraft:ice_caves"
         },
         {
           "parameters": {
@@ -22441,7 +22441,7 @@
             ],
             "offset": 0
           },
-          "biome": "cavernouslite:icy_caves"
+          "biome": "minecraft:ice_caves"
         },
         {
           "parameters": {

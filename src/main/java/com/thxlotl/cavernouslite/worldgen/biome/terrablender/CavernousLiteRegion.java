@@ -32,7 +32,7 @@ public class CavernousLiteRegion extends Region {
         this.addBiome(mapper, ClimateParameters.CRYSTAL_CAVES, ModBiomes.CRYSTAL_CAVES);
         this.addBiome(mapper, ClimateParameters.LUSH_DRIPSTONE_CAVES, ModBiomes.LUSH_DRIPSTONE_CAVES);
         this.addBiome(mapper, ClimateParameters.MARBLED_CAVES, ModBiomes.MARBLED_CAVES);
-        this.addBiome(mapper, ClimateParameters.ICY_CAVES, ModBiomes.ICY_CAVES);
+        //this.addBiome(mapper, ClimateParameters.ICY_CAVES, ModBiomes.ICY_CAVES);
         this.addBiome(mapper, ClimateParameters.BURIED_JUNGLE, ModBiomes.BURIED_JUNGLE);
 
         this.addModifiedVanillaOverworldBiomes(mapper, builder -> {} );
